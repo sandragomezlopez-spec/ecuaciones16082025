@@ -1,0 +1,39 @@
+import streamlit as st
+import random
+
+st.set_page_config(page_title="Ecuaciones de Primer Grado", page_icon="🧮")
+
+st.title("🧮 Resolviendo Ecuaciones de Primer Grado")
+
+# Inicializar variables en session_state
+if "a" not in st.session_state:
+    st.session_state.a = random.randint(1, 10)
+if "b" not in st.session_state:
+    st.session_state.b = random.randint(1, 10)
+if "c" not in st.session_state:
+    st.session_state.c = random.randint(1, 20)
+if "respuesta" not in st.session_state:
+    st.session_state.respuesta = None
+
+# Mostrar la ecuación
+st.write("Resuelve la siguiente ecuación:")
+ecuacion = f"{st.session_state.a}x + {st.session_state.b} = {st.session_state.c}"
+st.latex(ecuacion)
+
+# Campo para respuesta del usuario
+user_answer = st.number_input("Tu respuesta para x:", step=0.1, format="%.2f")
+
+# Botón para verificar
+if st.button("Verificar respuesta ✅"):
+    solucion = (st.session_state.c - st.session_state.b) / st.session_state.a
+    if abs(user_answer - solucion) < 1e-6:
+        st.success(f"¡Correcto! 🎉 La solución es x = {solucion:.2f}")
+    else:
+        st.error(f"Incorrecto ❌. La solución correcta es x = {solucion:.2f}")
+
+# Botón para generar nuevo ejercicio
+if st.button("Nuevo ejercicio 🔄"):
+    st.session_state.a = random.randint(1, 10)
+    st.session_state.b = random.randint(1, 10)
+    st.session_state.c = random.randint(1, 20)
+    st.experimental_rerun()
